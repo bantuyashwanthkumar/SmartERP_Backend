@@ -14,3 +14,19 @@ In a manufacturing company, multiple teams work with the same business data:
 - Sales creates customer orders.
 - Inventory checks product and raw-material availability.
 - Production plans manufacturing based on bills of materials.
+- Procurement purchases missing materials from suppliers.
+- Warehouse receives goods and updates stock.
+- Finance records invoices, payments, costs, and liabilities.
+- Managers monitor delays, stockouts, approvals, and supplier performance.
+
+SmartERP connects these activities in one application.
+
+Instead of maintaining separate Excel sheets or disconnected tools, the system uses a central PostgreSQL database. When inventory changes, procurement, production, warehouse, finance, and dashboards can access the updated information through APIs.
+
+---
+
+## Business Problem
+
+Many small and mid-sized manufacturing companies manage operations using disconnected spreadsheets, emails, and separate applications.
+
+This creates problems such as:
