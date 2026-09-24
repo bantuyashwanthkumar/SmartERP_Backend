@@ -46,3 +46,19 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 ## Key Features
 
 ### Authentication and Authorization
+
+- User registration and login.
+- JWT-based authentication.
+- Access token and refresh token support.
+- Role-based access control.
+- Protected frontend and backend routes.
+- Audit logging for important business actions.
+
+### Master Data Management
+
+- Products.
+- Raw materials.
+- Suppliers.
+- Warehouses.
+- Users.
+- Roles and permissions.
