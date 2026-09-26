@@ -78,3 +78,19 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 - Inventory reserved for sales and production orders.
 
 ### Sales Order Management
+
+- Create customer sales orders.
+- Add multiple products to an order.
+- Check available finished-goods inventory.
+- Reserve inventory for confirmed orders.
+- Pick, pack, and ship orders.
+- Generate customer invoices.
+- Track order status from creation to delivery.
+
+### Procurement Management
+
+- Create purchase requisitions.
+- Automatically detect material shortages.
+- Send requisitions for approval.
+- Approve or reject requisitions.
+- Convert approved requisitions into purchase orders.
