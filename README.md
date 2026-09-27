@@ -94,3 +94,19 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 - Send requisitions for approval.
 - Approve or reject requisitions.
 - Convert approved requisitions into purchase orders.
+- Manage suppliers and supplier quotations.
+- Track purchase-order status.
+- Record goods receipts.
+- Update inventory after material receipt.
+- Create supplier invoices and pending liabilities.
+
+### Production Management
+
+- Create production orders.
+- Define bills of materials.
+- Calculate required raw materials.
+- Check material availability.
+- Create work orders.
+- Issue raw materials to production.
+- Track work-in-progress.
+- Record production completion.
