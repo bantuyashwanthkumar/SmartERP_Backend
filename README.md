@@ -110,3 +110,19 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 - Issue raw materials to production.
 - Track work-in-progress.
 - Record production completion.
+- Perform quality checks.
+- Add finished goods to inventory.
+- Track production delays and bottlenecks.
+
+### Warehouse Management
+
+- Manage warehouses and storage locations.
+- Receive goods against purchase orders.
+- Record inventory movements.
+- Pick and pack sales orders.
+- Track stock by warehouse and location.
+- Maintain inventory transaction history.
+
+### Approval Workflow
+
+- Purchase requisition approval.
