@@ -142,3 +142,19 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 - Production material costs.
 - Pending supplier liabilities.
 - Sales revenue reporting.
+- Inventory valuation.
+
+### Dashboard and Analytics
+
+- Total sales orders.
+- Open purchase orders.
+- Pending approvals.
+- Low-stock items.
+- Delayed production orders.
+- Delayed customer orders.
+- Supplier on-time delivery percentage.
+- Inventory turnover.
+- Stockout risk.
+- Production completion rate.
+- Material shortage summary.
+
