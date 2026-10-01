@@ -158,3 +158,19 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 - Production completion rate.
 - Material shortage summary.
 
+### AI Assistant
+
+The AI assistant helps users understand ERP data and take action safely.
+
+It can answer questions such as:
+
+- “Which raw materials will run out this week?”
+- “Why is production order PO-102 delayed?”
+- “Show all delayed purchase orders.”
+- “Which supplier has the lowest lead time for Raw Material X?”
+- “Create a purchase requisition for 600 units of Raw Material X.”
+- “Show pending approvals for the purchase manager.”
+
+Important rule: the AI assistant can **read data and recommend actions**, but it cannot directly update ERP records. Every recommended action must be reviewed and approved by an authorized user.
+
+### Human-in-the-Loop AI
