@@ -174,3 +174,19 @@ It can answer questions such as:
 Important rule: the AI assistant can **read data and recommend actions**, but it cannot directly update ERP records. Every recommended action must be reviewed and approved by an authorized user.
 
 ### Human-in-the-Loop AI
+
+The AI workflow is designed with safety and auditability in mind.
+
+```text
+User asks a question
+        ↓
+AI understands the intent
+        ↓
+AI retrieves relevant ERP data
+        ↓
+AI generates an answer and recommendation
+        ↓
+User reviews the recommendation
+        ↓
+User approves or rejects the action
+        ↓
