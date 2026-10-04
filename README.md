@@ -206,3 +206,19 @@ Audit log records the action
 - Pydantic
 - SQLAlchemy 2.0
 - PostgreSQL
+- Alembic
+- JWT authentication
+- Passlib / bcrypt
+- Uvicorn
+- Pytest
+- Docker
+
+### Frontend
+
+- React 18+
+- TypeScript
+- Vite
+- React Router
+- Axios
+- TanStack React Query
+- React Hook Form
