@@ -222,3 +222,19 @@ Audit log records the action
 - Axios
 - TanStack React Query
 - React Hook Form
+- Zod
+- Tailwind CSS
+- shadcn/ui or Material UI
+- Recharts
+- Vitest
+- React Testing Library
+
+### AI
+
+- OpenAI API or Anthropic API
+- Retrieval-Augmented Generation (RAG)
+- Function calling / tool use
+- Human approval workflow
+- Audit trail
+
+### DevOps
