@@ -254,3 +254,19 @@ Audit log records the action
 ```text
 React + TypeScript Frontend
         ↓
+Axios / REST API calls
+        ↓
+FastAPI Backend
+        ↓
+Service Layer
+        ↓
+Repository Layer
+        ↓
+SQLAlchemy ORM
+        ↓
+PostgreSQL Database
+
+AI Assistant
+        ↓
+FastAPI AI Service
+        ↓
