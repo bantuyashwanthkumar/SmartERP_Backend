@@ -286,3 +286,19 @@ smarterp/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   ├── security.py
+│   │   │   ├── dependencies.py
+│   │   │   └── exceptions.py
+│   │   ├── db/
+│   │   │   ├── base.py
+│   │   │   ├── session.py
+│   │   │   └── seed_data.py
+│   │   ├── models/
+│   │   │   ├── user.py
+│   │   │   ├── role.py
+│   │   │   ├── product.py
+│   │   │   ├── raw_material.py
+│   │   │   ├── supplier.py
+│   │   │   ├── warehouse.py
