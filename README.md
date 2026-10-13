@@ -350,3 +350,19 @@ smarterp/
 │   │   │   │   ├── purchase_orders.py
 │   │   │   │   ├── goods_receipts.py
 │   │   │   │   ├── production_orders.py
+│   │   │   │   ├── bills_of_material.py
+│   │   │   │   ├── work_orders.py
+│   │   │   │   ├── quality_checks.py
+│   │   │   │   ├── invoices.py
+│   │   │   │   ├── dashboard.py
+│   │   │   │   └── ai_assistant.py
+│   │   │   └── router.py
+│   │   ├── services/
+│   │   │   ├── auth_service.py
+│   │   │   ├── user_service.py
+│   │   │   ├── inventory_service.py
+│   │   │   ├── procurement_service.py
+│   │   │   ├── production_service.py
+│   │   │   ├── sales_service.py
+│   │   │   ├── warehouse_service.py
+│   │   │   ├── finance_service.py
