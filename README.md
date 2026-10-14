@@ -366,3 +366,19 @@ smarterp/
 │   │   │   ├── sales_service.py
 │   │   │   ├── warehouse_service.py
 │   │   │   ├── finance_service.py
+│   │   │   ├── approval_service.py
+│   │   │   ├── dashboard_service.py
+│   │   │   └── ai_service.py
+│   │   ├── repositories/
+│   │   │   ├── base_repository.py
+│   │   │   ├── user_repository.py
+│   │   │   ├── product_repository.py
+│   │   │   ├── inventory_repository.py
+│   │   │   ├── procurement_repository.py
+│   │   │   ├── production_repository.py
+│   │   │   ├── sales_repository.py
+│   │   │   └── dashboard_repository.py
+│   │   ├── utils/
+│   │   │   ├── pagination.py
+│   │   │   ├── validators.py
+│   │   │   └── date_utils.py
