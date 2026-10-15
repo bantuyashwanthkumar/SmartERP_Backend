@@ -382,3 +382,19 @@ smarterp/
 │   │   │   ├── pagination.py
 │   │   │   ├── validators.py
 │   │   │   └── date_utils.py
+│   │   └── workers/
+│   │       └── background_tasks.py
+│   ├── alembic/
+│   │   ├── versions/
+│   │   └── env.py
+│   ├── tests/
+│   │   ├── conftest.py
+│   │   ├── test_auth.py
+│   │   ├── test_inventory.py
+│   │   ├── test_procurement.py
+│   │   ├── test_production.py
+│   │   └── test_ai.py
+│   ├── .env.example
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── alembic.ini
