@@ -398,3 +398,19 @@ smarterp/
 │   ├── requirements.txt
 │   ├── Dockerfile
 │   └── alembic.ini
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── main.tsx
+│   │   ├── App.tsx
+│   │   ├── api/
+│   │   │   ├── axiosClient.ts
+│   │   │   ├── authApi.ts
+│   │   │   ├── inventoryApi.ts
+│   │   │   ├── procurementApi.ts
+│   │   │   ├── productionApi.ts
+│   │   │   ├── salesApi.ts
+│   │   │   ├── dashboardApi.ts
+│   │   │   └── aiApi.ts
+│   │   ├── types/
