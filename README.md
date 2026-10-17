@@ -414,3 +414,20 @@ smarterp/
 │   │   │   ├── dashboardApi.ts
 │   │   │   └── aiApi.ts
 │   │   ├── types/
+│   │   │   ├── user.ts
+│   │   │   ├── product.ts
+│   │   │   ├── inventory.ts
+│   │   │   ├── supplier.ts
+│   │   │   ├── salesOrder.ts
+│   │   │   ├── purchaseRequisition.ts
+│   │   │   ├── purchaseOrder.ts
+│   │   │   ├── productionOrder.ts
+│   │   │   ├── dashboard.ts
+│   │   │   └── ai.ts
+│   │   ├── features/
+│   │   │   ├── auth/
+│   │   │   │   ├── components/
+│   │   │   │   ├── hooks/
+│   │   │   │   └── pages/
+│   │   │   ├── dashboard/
+│   │   │   ├── inventory/
