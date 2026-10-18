@@ -431,3 +431,20 @@ smarterp/
 │   │   │   │   └── pages/
 │   │   │   ├── dashboard/
 │   │   │   ├── inventory/
+│   │   │   ├── sales/
+│   │   │   ├── procurement/
+│   │   │   ├── warehouse/
+│   │   │   ├── production/
+│   │   │   ├── quality/
+│   │   │   ├── finance/
+│   │   │   ├── admin/
+│   │   │   └── ai-assistant/
+│   │   ├── components/
+│   │   │   ├── ui/
+│   │   │   ├── layout/
+│   │   │   ├── tables/
+│   │   │   ├── forms/
+│   │   │   ├── charts/
+│   │   │   └── common/
+│   │   ├── hooks/
+│   │   │   ├── useAuth.ts
