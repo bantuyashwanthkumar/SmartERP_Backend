@@ -465,3 +465,20 @@ smarterp/
 │   ├── vite.config.ts
 │   └── Dockerfile
 │
+├── docker-compose.yml
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── docs/
+│   ├── architecture.md
+│   ├── er-diagram.png
+│   ├── api-flow.md
+│   └── business-workflow.md
+└── README.md
+```
+
+---
+
+## ERP Business Workflow
+
+### Complete End-to-End Flow
