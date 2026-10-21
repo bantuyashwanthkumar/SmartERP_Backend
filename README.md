@@ -482,3 +482,20 @@ smarterp/
 ## ERP Business Workflow
 
 ### Complete End-to-End Flow
+
+```text
+Customer places sales order
+        ↓
+Sales order created
+        ↓
+System checks finished-goods inventory
+        ↓
+Stock available?
+        ↓
+Yes → Reserve stock → Pick → Pack → Ship → Invoice
+        ↓
+No → Create production requirement
+        ↓
+Create production order
+        ↓
+Read bill of materials
