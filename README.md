@@ -499,3 +499,20 @@ No → Create production requirement
 Create production order
         ↓
 Read bill of materials
+        ↓
+Calculate required raw materials
+        ↓
+Check raw-material inventory
+        ↓
+Materials available?
+        ↓
+Yes → Release production order → Issue materials → Produce → Quality check → Add finished goods
+        ↓
+No → Create purchase requisition
+        ↓
+Purchase manager approves requisition
+        ↓
+Buyer creates purchase order
+        ↓
+Supplier confirms and ships material
+        ↓
