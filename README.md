@@ -533,3 +533,20 @@ Customer invoice is generated
 
 ---
 
+## Detailed Workflow
+
+### 1. Customer Places Order
+
+A customer orders 500 units of Product A.
+
+```text
+Sales Order SO-501
+Customer: XYZ Retail
+Product: Product A
+Quantity: 500 units
+Status: Created
+```
+
+The system checks whether 500 finished units are available.
+
+### 2. Inventory Check
