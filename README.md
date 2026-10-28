@@ -601,3 +601,20 @@ Quantity: 600 units
 Required Date: 20 November
 Requested By: Production Planner
 Reason: Production Order PO-102
+Status: Pending Approval
+```
+
+### 5. Requisition Approval
+
+The purchase manager reviews the requisition.
+
+```text
+PR-201
+Amount: ₹1,20,000
+Approver: Purchase Manager
+Status: Pending Approval
+```
+
+After approval:
+
+```text
