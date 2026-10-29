@@ -618,3 +618,20 @@ Status: Pending Approval
 After approval:
 
 ```text
+PR-201
+Status: Approved
+Approved By: Purchase Manager
+Approved At: 17 November 2026
+```
+
+### 6. Purchase Order Creation
+
+The buyer converts the approved requisition into a purchase order.
+
+```text
+Purchase Order PO-301
+Supplier: ABC Materials
+Item: Raw Material X
+Quantity: 600 units
+Expected Delivery: 18 November
+Status: Sent to Supplier
