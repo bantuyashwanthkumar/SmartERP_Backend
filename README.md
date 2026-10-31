@@ -652,3 +652,20 @@ Expected Delivery: 18 November
 When the material arrives, the warehouse user records a goods receipt.
 
 ```text
+Goods Receipt GR-401
+Purchase Order: PO-301
+Item: Raw Material X
+Received Quantity: 600 units
+Warehouse: Main Warehouse
+Status: Received
+```
+
+Inventory is updated:
+
+```text
+Before receipt:
+Raw Material X = 400 units
+
+After receipt:
+Raw Material X = 1,000 units
+```
