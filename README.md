@@ -754,3 +754,20 @@ Which raw materials will be short for Production Order PO-102?
 AI:
 Production Order PO-102 requires 1,000 units of Raw Material X.
 Current available stock is 400 units.
+Shortage: 600 units.
+Supplier ABC Materials can deliver by 18 November.
+
+Recommended Action:
+Create a purchase requisition for 600 units of Raw Material X.
+
+[Approve] [Reject]
+```
+
+If the user approves:
+
+```text
+Purchase Requisition PR-201 created.
+Status: Pending Approval.
+Created By: AI Assistant.
+Approved By: User.
+Audit Log: AI recommendation approved.
