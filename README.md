@@ -771,3 +771,20 @@ Status: Pending Approval.
 Created By: AI Assistant.
 Approved By: User.
 Audit Log: AI recommendation approved.
+```
+
+---
+
+## Database Design
+
+### Core Tables
+
+```text
+users
+roles
+user_roles
+
+products
+raw_materials
+suppliers
+warehouses
