@@ -805,3 +805,20 @@ bill_of_materials
 production_orders
 production_order_materials
 work_orders
+quality_checks
+
+invoices
+payments
+
+audit_logs
+ai_conversations
+ai_recommendations
+```
+
+### Important Relationships
+
+```text
+User ──< SalesOrder
+SalesOrder ──< SalesOrderLine >── Product
+
+Product ──< BillOfMaterial >── RawMaterial
