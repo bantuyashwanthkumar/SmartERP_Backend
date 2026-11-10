@@ -822,3 +822,20 @@ User ──< SalesOrder
 SalesOrder ──< SalesOrderLine >── Product
 
 Product ──< BillOfMaterial >── RawMaterial
+
+SalesOrder ──< ProductionOrder
+ProductionOrder ──< ProductionOrderMaterial >── RawMaterial
+
+ProductionOrderMaterial ──< PurchaseRequisition
+PurchaseRequisition ──< PurchaseOrder
+PurchaseOrder ──< GoodsReceipt
+GoodsReceipt ──< InventoryTransaction
+
+Product / RawMaterial ──< Inventory >── Warehouse
+```
+
+---
+
+## Backend API Endpoints
+
+### Authentication
