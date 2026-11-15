@@ -907,3 +907,20 @@ PATCH /api/v1/purchase-requisitions/{id}/approve
 PATCH /api/v1/purchase-requisitions/{id}/reject
 
 GET  /api/v1/purchase-orders
+POST /api/v1/purchase-orders
+GET  /api/v1/purchase-orders/{id}
+PATCH /api/v1/purchase-orders/{id}/send
+PATCH /api/v1/purchase-orders/{id}/receive
+```
+
+### Goods Receipt
+
+```http
+GET  /api/v1/goods-receipts
+POST /api/v1/goods-receipts
+GET  /api/v1/goods-receipts/{id}
+```
+
+### Production
+
+```http
