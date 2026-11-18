@@ -958,3 +958,20 @@ GET /api/v1/dashboard/low-stock
 GET /api/v1/dashboard/delayed-orders
 GET /api/v1/dashboard/pending-approvals
 GET /api/v1/dashboard/supplier-performance
+```
+
+### AI Assistant
+
+```http
+POST /api/v1/ai/ask
+GET  /api/v1/ai/conversations
+GET  /api/v1/ai/recommendations
+POST /api/v1/ai/recommendations/{id}/approve
+POST /api/v1/ai/recommendations/{id}/reject
+```
+
+---
+
+## Backend Service Layer
+
+The backend should not place all logic inside API route files. Use separate layers.
