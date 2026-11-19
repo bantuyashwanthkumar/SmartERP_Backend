@@ -975,3 +975,20 @@ POST /api/v1/ai/recommendations/{id}/reject
 ## Backend Service Layer
 
 The backend should not place all logic inside API route files. Use separate layers.
+
+```text
+API Route
+   ↓
+Schema Validation
+   ↓
+Service Layer
+   ↓
+Repository Layer
+   ↓
+Database Model
+   ↓
+PostgreSQL
+```
+
+### Example: Procurement Service
+
