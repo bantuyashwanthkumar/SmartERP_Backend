@@ -992,3 +992,20 @@ PostgreSQL
 
 ### Example: Procurement Service
 
+```python
+# backend/app/services/procurement_service.py
+
+from app.repositories.procurement_repository import ProcurementRepository
+from app.services.inventory_service import InventoryService
+from app.models.purchase_requisition import PurchaseRequisition
+from app.core.exceptions import BusinessRuleError
+
+class ProcurementService:
+    def __init__(
+        self,
+        procurement_repository: ProcurementRepository,
+        inventory_service: InventoryService,
+    ):
+        self.procurement_repository = procurement_repository
+        self.inventory_service = inventory_service
+
