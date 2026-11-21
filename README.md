@@ -1009,3 +1009,20 @@ class ProcurementService:
         self.procurement_repository = procurement_repository
         self.inventory_service = inventory_service
 
+    def create_requisition_from_shortage(
+        self,
+        production_order_id: int,
+        material_id: int,
+        required_quantity: float,
+    ):
+        available_quantity = self.inventory_service.get_available_quantity(
+            material_id
+        )
+
+        shortage_quantity = required_quantity - available_quantity
+
+        if shortage_quantity <= 0:
+            raise BusinessRuleError("No material shortage found.")
+
+        requisition = PurchaseRequisition(
+            production_order_id=production_order_id,
