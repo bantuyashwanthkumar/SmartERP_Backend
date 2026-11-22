@@ -1026,3 +1026,20 @@ class ProcurementService:
 
         requisition = PurchaseRequisition(
             production_order_id=production_order_id,
+            material_id=material_id,
+            quantity=shortage_quantity,
+            status="PENDING_APPROVAL",
+        )
+
+        return self.procurement_repository.create(requisition)
+```
+
+### Example: Approval Service
+
+```python
+# backend/app/services/approval_service.py
+
+from app.core.exceptions import BusinessRuleError
+
+class ApprovalService:
+    def approve_requisition(self, requisition, approver):
