@@ -1043,3 +1043,20 @@ from app.core.exceptions import BusinessRuleError
 
 class ApprovalService:
     def approve_requisition(self, requisition, approver):
+        if requisition.status != "PENDING_APPROVAL":
+            raise BusinessRuleError(
+                "Only pending requisitions can be approved."
+            )
+
+        if approver.role != "PURCHASE_MANAGER":
+            raise BusinessRuleError(
+                "Only purchase managers can approve requisitions."
+            )
+
+        requisition.status = "APPROVED"
+        requisition.approved_by = approver.id
+        return requisition
+```
+
+---
+
