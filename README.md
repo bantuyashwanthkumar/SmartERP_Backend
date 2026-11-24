@@ -1060,3 +1060,20 @@ class ApprovalService:
 
 ---
 
+## Frontend Architecture
+
+The React frontend uses a feature-based structure.
+
+```text
+src/
+├── api/
+├── types/
+├── features/
+├── components/
+├── hooks/
+├── context/
+├── routes/
+├── utils/
+└── constants/
+```
+
