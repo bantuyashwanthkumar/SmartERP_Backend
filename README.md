@@ -1111,3 +1111,20 @@ axiosClient.interceptors.response.use(
   }
 );
 
+export default axiosClient;
+```
+
+### Example API Function
+
+```typescript
+// frontend/src/api/procurementApi.ts
+
+import axiosClient from "./axiosClient";
+import { PurchaseRequisition } from "../types/purchaseRequisition";
+
+export const getPurchaseRequisitions = async (): Promise<
+  PurchaseRequisition[]
+> => {
+  const response = await axiosClient.get("/api/v1/purchase-requisitions");
+  return response.data;
+};
