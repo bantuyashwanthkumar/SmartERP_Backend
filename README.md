@@ -1128,3 +1128,20 @@ export const getPurchaseRequisitions = async (): Promise<
   const response = await axiosClient.get("/api/v1/purchase-requisitions");
   return response.data;
 };
+
+export const approvePurchaseRequisition = async (
+  requisitionId: number
+): Promise<PurchaseRequisition> => {
+  const response = await axiosClient.patch(
+    `/api/v1/purchase-requisitions/${requisitionId}/approve`
+  );
+
+  return response.data;
+};
+```
+
+### Example React Query Hook
+
+```typescript
+// frontend/src/features/procurement/hooks/usePurchaseRequisitions.ts
+
