@@ -1162,3 +1162,20 @@ export const usePurchaseRequisitions = () => {
 // frontend/src/features/procurement/pages/PurchaseRequisitionList.tsx
 
 import { usePurchaseRequisitions } from "../hooks/usePurchaseRequisitions";
+import { RequisitionStatusBadge } from "../components/RequisitionStatusBadge";
+
+export default function PurchaseRequisitionList() {
+  const { data, isLoading, error } = usePurchaseRequisitions();
+
+  if (isLoading) return <p>Loading requisitions...</p>;
+
+  if (error) return <p>Unable to load requisitions.</p>;
+
+  return (
+    <div>
+      <h1>Purchase Requisitions</h1>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Requisition</th>
