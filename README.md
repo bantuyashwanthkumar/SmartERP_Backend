@@ -1179,3 +1179,20 @@ export default function PurchaseRequisitionList() {
         <thead>
           <tr>
             <th>Requisition</th>
+            <th>Material</th>
+            <th>Quantity</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {data?.map((requisition) => (
+            <tr key={requisition.id}>
+              <td>{requisition.requisition_number}</td>
+              <td>{requisition.material_name}</td>
+              <td>{requisition.quantity}</td>
+              <td>
+                <RequisitionStatusBadge status={requisition.status} />
+              </td>
+            </tr>
+          ))}
