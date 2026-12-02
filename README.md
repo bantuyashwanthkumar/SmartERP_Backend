@@ -1196,3 +1196,20 @@ export default function PurchaseRequisitionList() {
               </td>
             </tr>
           ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+```
+
+---
+
+## User Roles
+
+```text
+ADMIN
+├── Manage users, roles, permissions, and master data
+
+SALES_USER
+├── Create sales orders
