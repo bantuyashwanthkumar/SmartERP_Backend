@@ -1213,3 +1213,20 @@ ADMIN
 
 SALES_USER
 ├── Create sales orders
+├── Check inventory
+├── Ship orders
+└── Generate invoices
+
+PRODUCTION_PLANNER
+├── Create production orders
+├── Check BOM and material availability
+├── Release work orders
+└── Track production progress
+
+PURCHASE_MANAGER
+├── Approve or reject purchase requisitions
+└── Monitor procurement performance
+
+BUYER
+├── Create purchase orders
+├── Manage suppliers
