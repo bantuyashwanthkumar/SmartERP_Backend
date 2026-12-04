@@ -1230,3 +1230,20 @@ PURCHASE_MANAGER
 BUYER
 ├── Create purchase orders
 ├── Manage suppliers
+└── Track supplier deliveries
+
+WAREHOUSE_USER
+├── Receive goods
+├── Manage inventory
+├── Pick and pack orders
+└── Ship orders
+
+QUALITY_USER
+├── Perform quality checks
+└── Approve or reject production output
+
+FINANCE_USER
+├── View invoices
+├── Track payments
+└── Monitor costs and liabilities
+```
