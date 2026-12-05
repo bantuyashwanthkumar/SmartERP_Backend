@@ -1247,3 +1247,20 @@ FINANCE_USER
 ├── Track payments
 └── Monitor costs and liabilities
 ```
+
+---
+
+## Environment Variables
+
+### Backend `.env.example`
+
+```env
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/smarterp
+SECRET_KEY=your-secret-key
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+REFRESH_TOKEN_EXPIRE_DAYS=7
+CORS_ORIGINS=http://localhost:5173
+OPENAI_API_KEY=your-openai-api-key
+```
+
