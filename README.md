@@ -1281,3 +1281,20 @@ Install the following:
 - Python 3.11+
 - Node.js 18+
 - PostgreSQL 14+
+- Docker
+- Docker Compose
+- Git
+
+### Clone Repository
+
+```bash
+git clone [https://github.com/your-username/smarterp.git](https://github.com/your-username/smarterp.git)
+cd smarterp
+```
+
+---
+
+## Backend Setup
+
+### Create Virtual Environment
+
