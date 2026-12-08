@@ -1298,3 +1298,20 @@ cd smarterp
 
 ### Create Virtual Environment
 
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate
+```
+
+For Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
