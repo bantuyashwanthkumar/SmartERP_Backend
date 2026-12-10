@@ -1332,3 +1332,20 @@ alembic upgrade head
 
 ### Seed Demo Data
 
+```bash
+python -m app.db.seed_data
+```
+
+### Start Backend
+
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Backend will run at:
+
+```text
+http://localhost:8000
+```
+
+API documentation:
