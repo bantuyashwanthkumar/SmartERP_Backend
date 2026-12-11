@@ -1349,3 +1349,20 @@ http://localhost:8000
 ```
 
 API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+## Frontend Setup
+
+### Install Dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+### Configure Environment
