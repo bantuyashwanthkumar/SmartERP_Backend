@@ -1366,3 +1366,20 @@ npm install
 ```
 
 ### Configure Environment
+
+```bash
+cp .env.example .env
+```
+
+### Start Frontend
+
+```bash
+npm run dev
+```
+
+Frontend will run at:
+
+```text
+http://localhost:5173
+```
+
