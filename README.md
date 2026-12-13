@@ -1383,3 +1383,20 @@ Frontend will run at:
 http://localhost:5173
 ```
 
+---
+
+## Docker Setup
+
+### Start All Services
+
+```bash
+docker-compose up --build
+```
+
+### Stop Services
+
+```bash
+docker-compose down
+```
+
+### Rebuild Containers
