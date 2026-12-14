@@ -1400,3 +1400,20 @@ docker-compose down
 ```
 
 ### Rebuild Containers
+
+```bash
+docker-compose up --build -d
+```
+
+---
+
+## Docker Compose Example
+
+```yaml
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: smarterp-db
+    environment:
