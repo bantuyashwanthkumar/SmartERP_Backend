@@ -1417,3 +1417,20 @@ services:
     image: postgres:16
     container_name: smarterp-db
     environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: smarterp
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    container_name: smarterp-backend
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/smarterp
+      SECRET_KEY: change-this-secret
+      CORS_ORIGINS: http://localhost:5173
+    ports:
