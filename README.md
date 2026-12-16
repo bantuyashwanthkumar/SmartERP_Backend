@@ -1434,3 +1434,20 @@ services:
       SECRET_KEY: change-this-secret
       CORS_ORIGINS: http://localhost:5173
     ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: smarterp-frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
