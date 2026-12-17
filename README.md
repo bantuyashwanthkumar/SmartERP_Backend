@@ -1451,3 +1451,20 @@ services:
 
 volumes:
   postgres_data:
+```
+
+---
+
+## Testing
+
+### Backend Tests
+
+```bash
+cd backend
+pytest -v
+```
+
+### Frontend Tests
+
+```bash
+cd frontend
