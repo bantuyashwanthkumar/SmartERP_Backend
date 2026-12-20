@@ -1502,3 +1502,20 @@ Add screenshots here after building the UI:
 
 ---
 
+## Demo Credentials
+
+```text
+Admin:
+Email: admin@smarterp.com
+Password: Admin@123
+
+Production Planner:
+Email: planner@smarterp.com
+Password: Planner@123
+
+Purchase Manager:
+Email: manager@smarterp.com
+Password: Manager@123
+
+Warehouse User:
+Email: warehouse@smarterp.com
