@@ -1519,3 +1519,20 @@ Password: Manager@123
 
 Warehouse User:
 Email: warehouse@smarterp.com
+Password: Warehouse@123
+```
+
+Do not expose real credentials in a public repository.
+
+---
+
+## Future Enhancements
+
+- Multi-company and multi-currency support.
+- Advanced MRP and demand forecasting.
+- Supplier portal.
+- Barcode and QR-code scanning.
+- Mobile warehouse application.
+- Real-time notifications using WebSockets.
+- Advanced role-based permissions.
+- Automated supplier quotation comparison.
