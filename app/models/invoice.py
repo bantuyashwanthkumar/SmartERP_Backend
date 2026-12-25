@@ -21,3 +21,11 @@ class Invoice(Base):
 
     sales_order = relationship("SalesOrder", back_populates="invoice")
     payments = relationship("Payment", back_populates="invoice")
+
+    @property
+    def paid_amount(self) -> float:
+        return sum(payment.amount for payment in self.payments)
+
+    @property
+    def reference_number(self):
+        return self.sales_order.order_number if self.sales_order else self.notes

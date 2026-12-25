@@ -53,7 +53,8 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 # Override the sqlalchemy.url from .env
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+# "%" is special to configparser, so escape it (URL-encoded passwords contain it)
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%", "%%"))
 
 
 def run_migrations_offline() -> None:

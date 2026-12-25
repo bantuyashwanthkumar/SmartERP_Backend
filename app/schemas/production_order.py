@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional, List
 from datetime import datetime
 
@@ -24,7 +24,8 @@ class ProductionOrderMaterialResponse(ProductionOrderMaterialBase):
 class ProductionOrderBase(BaseModel):
     product_id: int
     product_name: Optional[str] = None
-    quantity_planned: float
+    quantity_planned: float = Field(gt=0)
+    sales_order_number: Optional[str] = None
     status: str = "PLANNED"
     notes: Optional[str] = None
 

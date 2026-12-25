@@ -1,16 +1,17 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional, List
-from datetime import datetime
+from datetime import date, datetime
 
 
 class SalesOrderLineBase(BaseModel):
     product_id: int
-    quantity: float
+    quantity: float = Field(gt=0)
     unit_price: float = 0.0
 
 
 class SalesOrderLineCreate(SalesOrderLineBase):
-    pass
+    # Falls back to the product's sales price when omitted
+    unit_price: Optional[float] = Field(default=None, ge=0)
 
 
 class SalesOrderLineResponse(SalesOrderLineBase):
@@ -25,6 +26,7 @@ class SalesOrderBase(BaseModel):
     customer_name: str
     customer_email: Optional[str] = None
     status: str = "CREATED"
+    due_date: Optional[date] = None
     notes: Optional[str] = None
 
 
@@ -36,6 +38,7 @@ class SalesOrderUpdate(BaseModel):
     customer_name: Optional[str] = None
     customer_email: Optional[str] = None
     status: Optional[str] = None
+    due_date: Optional[date] = None
     notes: Optional[str] = None
 
 

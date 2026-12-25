@@ -1,4 +1,5 @@
 from fastapi import HTTPException, status
+from app.core.security import get_password_hash
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
 from app.schemas.user import UserCreate, UserUpdate, UserResponse
@@ -21,7 +22,7 @@ class UserService:
         user = User(
             full_name=user_data.full_name,
             email=user_data.email,
-            hashed_password=user_data.password,
+            hashed_password=get_password_hash(user_data.password),
             role=user_data.role,
         )
         return self.user_repository.create(user)

@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Text
+from sqlalchemy import Column, Date, Integer, String, Float, DateTime, ForeignKey, Text
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.db.session import Base
@@ -13,6 +13,7 @@ class SalesOrder(Base):
     customer_email = Column(String, nullable=True)
     status = Column(String, default="CREATED")  # CREATED, CONFIRMED, ALLOCATED, PICKED, PACKED, SHIPPED, INVOICED, CANCELLED
     total_amount = Column(Float, default=0.0)
+    due_date = Column(Date, nullable=True)
     notes = Column(Text, nullable=True)
     created_by = Column(Integer, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

@@ -9,6 +9,7 @@ class ProductionOrder(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     order_number = Column(String, unique=True, index=True, nullable=False)
+    sales_order_number = Column(String, nullable=True)
     product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
     product_name = Column(String, nullable=True)
     quantity_planned = Column(Float, nullable=False)

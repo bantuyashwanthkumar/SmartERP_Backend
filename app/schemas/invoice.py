@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional
 from datetime import datetime
 
@@ -27,6 +27,8 @@ class InvoiceUpdate(BaseModel):
 class InvoiceResponse(InvoiceBase):
     id: int
     invoice_number: str
+    reference_number: Optional[str] = None
+    paid_amount: float = 0.0
     created_at: datetime
     updated_at: Optional[datetime] = None
 
@@ -42,7 +44,7 @@ class PaymentBase(BaseModel):
 
 
 class PaymentCreate(PaymentBase):
-    pass
+    amount: float = Field(gt=0)
 
 
 class PaymentResponse(PaymentBase):

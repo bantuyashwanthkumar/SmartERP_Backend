@@ -26,7 +26,7 @@ def get_conversations(
     current_user = Depends(get_current_user),
 ):
     service = AIService(db)
-    return service.get_conversations(skip=skip, limit=limit)
+    return service.get_conversations(current_user.id, skip=skip, limit=limit)
 
 
 @router.get("/recommendations", response_model=list[AIRecommendationResponse])
@@ -37,10 +37,10 @@ def get_recommendations(
     current_user = Depends(get_current_user),
 ):
     service = AIService(db)
-    return service.get_recommendations(skip=skip, limit=limit)
+    return service.get_recommendations(current_user.id, skip=skip, limit=limit)
 
 
-@router.post("/recommendations/{recommendation_id}/approve")
+@router.post("/recommendations/{recommendation_id}/approve", response_model=AIRecommendationResponse)
 def approve_recommendation(
     recommendation_id: int,
     db: Session = Depends(get_db),
@@ -50,7 +50,7 @@ def approve_recommendation(
     return service.approve_recommendation(recommendation_id, current_user)
 
 
-@router.post("/recommendations/{recommendation_id}/reject")
+@router.post("/recommendations/{recommendation_id}/reject", response_model=AIRecommendationResponse)
 def reject_recommendation(
     recommendation_id: int,
     db: Session = Depends(get_db),

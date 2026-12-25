@@ -37,6 +37,7 @@ class GoodsReceiptResponse(GoodsReceiptBase):
     receipt_number: str
     status: str
     received_by: Optional[int] = None
+    received_by_name: Optional[str] = None
     received_at: Optional[datetime] = None
     created_at: datetime
     updated_at: Optional[datetime] = None

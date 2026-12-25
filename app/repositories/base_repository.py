@@ -14,7 +14,7 @@ class BaseRepository(Generic[ModelType]):
         return self.db.query(self.model).filter(self.model.id == id).first()
 
     def get_all(self, skip: int = 0, limit: int = 100) -> List[ModelType]:
-        return self.db.query(self.model).offset(skip).limit(limit).all()
+        return self.db.query(self.model).order_by(self.model.id.desc()).offset(skip).limit(limit).all()
 
     def create(self, obj: ModelType) -> ModelType:
         self.db.add(obj)

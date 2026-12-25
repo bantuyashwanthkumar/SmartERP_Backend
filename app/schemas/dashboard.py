@@ -13,6 +13,9 @@ class KPIResponse(BaseModel):
     supplier_on_time_delivery_rate: float
     inventory_turnover: float
     production_completion_rate: float
+    inventory_valuation: float
+    monthly_revenue: float
+    pending_liabilities: float
 
 
 class LowStockItem(BaseModel):

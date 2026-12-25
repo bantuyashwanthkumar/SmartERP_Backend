@@ -5,6 +5,7 @@ from app.models.bill_of_material import BillOfMaterial
 from app.models.product import Product
 from app.models.raw_material import RawMaterial
 from pydantic import BaseModel
+from typing import Optional
 from app.core.dependencies import get_current_user, require_role
 
 router = APIRouter()
@@ -15,7 +16,7 @@ class BOMCreate(BaseModel):
     raw_material_id: int
     quantity_required: float
     unit_of_measure: str = "units"
-    notes: str = None
+    notes: Optional[str] = None
 
 
 class BOMResponse(BaseModel):
@@ -24,7 +25,7 @@ class BOMResponse(BaseModel):
     raw_material_id: int
     quantity_required: float
     unit_of_measure: str
-    notes: str = None
+    notes: Optional[str] = None
 
     class Config:
         from_attributes = True

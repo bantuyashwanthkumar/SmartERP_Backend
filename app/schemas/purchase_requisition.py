@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional, List
 from datetime import datetime
 
@@ -25,10 +25,11 @@ class PurchaseRequisitionLineResponse(PurchaseRequisitionLineBase):
 class PurchaseRequisitionBase(BaseModel):
     material_id: Optional[int] = None
     material_name: Optional[str] = None
-    quantity: float
+    quantity: float = Field(gt=0)
     estimated_cost: float = 0.0
     required_date: Optional[datetime] = None
     reason: Optional[str] = None
+    production_order_number: Optional[str] = None
 
 
 class PurchaseRequisitionCreate(PurchaseRequisitionBase):
@@ -47,7 +48,9 @@ class PurchaseRequisitionResponse(PurchaseRequisitionBase):
     requisition_number: str
     status: str
     requested_by: Optional[int] = None
+    requested_by_name: Optional[str] = None
     approved_by: Optional[int] = None
+    approved_by_name: Optional[str] = None
     approved_at: Optional[datetime] = None
     approver_comments: Optional[str] = None
     created_at: datetime

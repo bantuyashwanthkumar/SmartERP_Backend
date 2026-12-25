@@ -104,6 +104,7 @@ def generate_invoice(
         notes=f"Invoice for {order.order_number}",
     )
     db.add(invoice)
+    order.status = "INVOICED"
     db.commit()
     db.refresh(invoice)
 

@@ -8,7 +8,7 @@ from app.core.dependencies import get_current_user, require_role
 from app.core.security import create_access_token, create_refresh_token
 from app.models.user import User
 
-router = APIRouter(prefix="/auth", tags=["Authentication"])
+router = APIRouter()
 
 
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)

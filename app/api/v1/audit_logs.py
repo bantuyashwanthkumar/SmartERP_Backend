@@ -4,20 +4,21 @@ from app.db.session import get_db
 from app.models.audit_log import AuditLog
 from pydantic import BaseModel, ConfigDict
 from datetime import datetime
+from typing import Optional
 from app.core.dependencies import get_current_user, require_role
 
-router = APIRouter(prefix="/audit-logs", tags=["Audit Logs"])
+router = APIRouter()
 
 
 class AuditLogResponse(BaseModel):
     id: int
-    user_id: int = None
+    user_id: Optional[int] = None
     action: str
-    table_name: str = None
-    record_id: int = None
-    old_values: str = None
-    new_values: str = None
-    ip_address: str = None
+    table_name: Optional[str] = None
+    record_id: Optional[int] = None
+    old_values: Optional[str] = None
+    new_values: Optional[str] = None
+    ip_address: Optional[str] = None
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)

@@ -1,6 +1,9 @@
 """Seed demo data for SmartERP."""
 from sqlalchemy.orm import Session
 from app.db.session import SessionLocal, engine, Base
+import app.main  # noqa: F401  registers every model
+from app.models.bill_of_material import BillOfMaterial
+from app.models.inventory import Inventory
 from app.models.user import User
 from app.models.role import Role
 from app.models.warehouse import Warehouse
@@ -59,6 +62,30 @@ def seed_users(db: Session):
             "email": "warehouse@smarterp.com",
             "password": "Warehouse@123",
             "role": "WAREHOUSE_USER",
+        },
+        {
+            "full_name": "Sales User",
+            "email": "sales@smarterp.com",
+            "password": "Sales@123",
+            "role": "SALES_USER",
+        },
+        {
+            "full_name": "Buyer",
+            "email": "buyer@smarterp.com",
+            "password": "Buyer@123",
+            "role": "BUYER",
+        },
+        {
+            "full_name": "Quality Inspector",
+            "email": "quality@smarterp.com",
+            "password": "Quality@123",
+            "role": "QUALITY_USER",
+        },
+        {
+            "full_name": "Finance User",
+            "email": "finance@smarterp.com",
+            "password": "Finance@123",
+            "role": "FINANCE_USER",
         },
     ]
     for user_data in users:
@@ -127,6 +154,39 @@ def seed_raw_materials(db: Session):
     print("Raw materials seeded")
 
 
+def seed_bills_of_material(db: Session):
+    if db.query(BillOfMaterial).count():
+        return
+    products = {p.sku: p.id for p in db.query(Product).all()}
+    materials = {m.sku: m.id for m in db.query(RawMaterial).all()}
+    for product_sku, material_sku, quantity in [
+        ("PROD-A", "RM-X", 2), ("PROD-A", "RM-Y", 1), ("PROD-B", "RM-Y", 3),
+    ]:
+        db.add(BillOfMaterial(
+            product_id=products[product_sku],
+            raw_material_id=materials[material_sku],
+            quantity_required=quantity,
+        ))
+    db.commit()
+    print("Bills of material seeded")
+
+
+def seed_inventory(db: Session):
+    if db.query(Inventory).count():
+        return
+    warehouse = db.query(Warehouse).filter(Warehouse.code == "WH-001").first()
+    products = {p.sku: p.id for p in db.query(Product).all()}
+    materials = {m.sku: m.id for m in db.query(RawMaterial).all()}
+    db.add_all([
+        Inventory(product_id=products["PROD-A"], warehouse_id=warehouse.id, location="A-01", quantity_on_hand=100, quantity_reserved=0),
+        Inventory(product_id=products["PROD-B"], warehouse_id=warehouse.id, location="A-02", quantity_on_hand=60, quantity_reserved=0),
+        Inventory(raw_material_id=materials["RM-X"], warehouse_id=warehouse.id, location="B-01", quantity_on_hand=400, quantity_reserved=0),
+        Inventory(raw_material_id=materials["RM-Y"], warehouse_id=warehouse.id, location="B-02", quantity_on_hand=25, quantity_reserved=0),
+    ])
+    db.commit()
+    print("Inventory seeded")
+
+
 def seed_all():
     db = SessionLocal()
     try:
@@ -137,6 +197,8 @@ def seed_all():
         seed_suppliers(db)
         seed_products(db)
         seed_raw_materials(db)
+        seed_bills_of_material(db)
+        seed_inventory(db)
         print("\nSeed data completed successfully!")
     finally:
         db.close()

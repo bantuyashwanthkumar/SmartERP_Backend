@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Tex
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.db.session import Base
+from app.models.user import user_display_name
 
 
 class QualityCheck(Base):
@@ -17,3 +18,7 @@ class QualityCheck(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     work_order = relationship("WorkOrder", back_populates="quality_checks")
+
+    @property
+    def checked_by_name(self):
+        return user_display_name(self, self.checked_by)

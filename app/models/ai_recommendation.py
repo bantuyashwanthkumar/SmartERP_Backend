@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer, String, DateTime, Text, ForeignKey, Bool
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.db.session import Base
+from app.models.user import user_display_name
 
 
 class AIRecommendation(Base):
@@ -19,3 +20,7 @@ class AIRecommendation(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     conversation = relationship("AIConversation", back_populates="recommendations")
+
+    @property
+    def approved_by_name(self):
+        return user_display_name(self, self.approved_by)

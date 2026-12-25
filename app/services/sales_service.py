@@ -5,7 +5,7 @@ from app.models.product import Product
 from app.models.inventory import Inventory
 from app.models.inventory_transaction import InventoryTransaction
 from app.repositories.sales_repository import SalesRepository
-from app.core.exceptions import BusinessRuleError
+from app.core.exceptions import BusinessRuleError, NotFoundError
 from app.schemas.sales_order import SalesOrderCreate, SalesOrderUpdate
 import uuid
 
@@ -16,39 +16,29 @@ class SalesService:
         self.db = db
 
     def create_sales_order(self, order_data: SalesOrderCreate, created_by: int = None):
-        order_number = f"SO-{uuid.uuid4().hex[:8].upper()}"
         order = SalesOrder(
-            order_number=order_number,
+            order_number=f"SO-{uuid.uuid4().hex[:8].upper()}",
             customer_name=order_data.customer_name,
             customer_email=order_data.customer_email,
             status=order_data.status,
+            due_date=order_data.due_date,
             notes=order_data.notes,
             created_by=created_by,
         )
-        self.db.add(order)
-        self.db.commit()
-        self.db.refresh(order)
-
-        total = 0
         for line in order_data.lines:
-            product = self.db.query(Product).filter(Product.id == line.product_id).first()
+            product = self.db.get(Product, line.product_id)
             if not product:
-                raise HTTPException(
-                    status_code=status.HTTP_404_NOT_FOUND,
-                    detail=f"Product {line.product_id} not found",
-                )
-            line_total = line.quantity * line.unit_price
-            total += line_total
-            line_obj = SalesOrderLine(
-                sales_order_id=order.id,
+                raise NotFoundError(f"Product {line.product_id} not found")
+            unit_price = product.sales_price if line.unit_price is None else line.unit_price
+            order.lines.append(SalesOrderLine(
                 product_id=line.product_id,
                 quantity=line.quantity,
-                unit_price=line.unit_price,
-                line_total=line_total,
-            )
-            self.db.add(line_obj)
+                unit_price=unit_price,
+                line_total=line.quantity * unit_price,
+            ))
 
-        order.total_amount = total
+        order.total_amount = sum(line.line_total for line in order.lines)
+        self.db.add(order)
         self.db.commit()
         self.db.refresh(order)
         return order
@@ -73,17 +63,18 @@ class SalesService:
         for line in order.lines:
             inv_item = self.db.query(Inventory).filter(
                 Inventory.product_id == line.product_id,
-                Inventory.quantity_available >= line.quantity,
+                Inventory.quantity_on_hand - Inventory.quantity_reserved >= line.quantity,
             ).first()
             if not inv_item:
                 raise BusinessRuleError(
-                    f"Insufficient stock for product {line.product_id}"
+                    f"Insufficient stock for {line.product.name}"
                 )
             inv_item.quantity_reserved += line.quantity
+            self.db.flush()
 
             transaction = InventoryTransaction(
                 inventory_id=inv_item.id,
-                transaction_type="OUT",
+                transaction_type="RESERVED",
                 quantity=line.quantity,
                 reference_type="sales_order",
                 reference_id=order.id,
@@ -102,22 +93,25 @@ class SalesService:
             raise BusinessRuleError("Only allocated orders can be shipped.")
 
         for line in order.lines:
+            reserved = line.quantity if order.status == "ALLOCATED" else 0
             inv_item = self.db.query(Inventory).filter(
-                Inventory.product_id == line.product_id
+                Inventory.product_id == line.product_id,
+                Inventory.quantity_on_hand >= line.quantity,
+                Inventory.quantity_reserved >= reserved,
             ).first()
-            if inv_item:
-                inv_item.quantity_reserved -= line.quantity
-                inv_item.quantity_on_hand -= line.quantity
-
-                transaction = InventoryTransaction(
-                    inventory_id=inv_item.id,
-                    transaction_type="OUT",
-                    quantity=line.quantity,
-                    reference_type="sales_order",
-                    reference_id=order.id,
-                    notes=f"Shipped for {order.order_number}",
-                )
-                self.db.add(transaction)
+            if not inv_item:
+                raise BusinessRuleError(f"Insufficient stock for {line.product.name}")
+            inv_item.quantity_reserved -= reserved
+            inv_item.quantity_on_hand -= line.quantity
+            self.db.flush()
+            self.db.add(InventoryTransaction(
+                inventory_id=inv_item.id,
+                transaction_type="OUT",
+                quantity=line.quantity,
+                reference_type="sales_order",
+                reference_id=order.id,
+                notes=f"Shipped for {order.order_number}",
+            ))
 
         order.status = "SHIPPED"
         self.db.commit()

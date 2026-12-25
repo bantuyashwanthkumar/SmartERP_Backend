@@ -9,10 +9,13 @@ class AIAskRequest(BaseModel):
 
 class AIRecommendationResponse(BaseModel):
     id: int
+    conversation_id: int
     recommendation_type: str
     action_description: str
     parameters: Optional[str] = None
     status: str
+    approved_by_name: Optional[str] = None
+    approved_at: Optional[datetime] = None
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)

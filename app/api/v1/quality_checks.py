@@ -3,6 +3,9 @@ from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.models.quality_check import QualityCheck
 from pydantic import BaseModel
+from datetime import datetime
+from typing import Optional
+from app.services.production_service import ProductionService
 from app.core.dependencies import get_current_user, require_role
 
 router = APIRouter()
@@ -11,7 +14,7 @@ router = APIRouter()
 class QualityCheckCreate(BaseModel):
     work_order_id: int
     check_type: str = "FINAL"
-    notes: str = None
+    notes: Optional[str] = None
 
 
 class QualityCheckResponse(BaseModel):
@@ -19,8 +22,11 @@ class QualityCheckResponse(BaseModel):
     work_order_id: int
     check_type: str
     status: str
-    checked_by: int = None
-    notes: str = None
+    checked_by: Optional[int] = None
+    checked_by_name: Optional[str] = None
+    checked_at: Optional[datetime] = None
+    created_at: Optional[datetime] = None
+    notes: Optional[str] = None
 
     class Config:
         from_attributes = True
@@ -52,3 +58,12 @@ def list_quality_checks(
     current_user = Depends(get_current_user),
 ):
     return db.query(QualityCheck).offset(skip).limit(limit).all()
+
+
+@router.post("/{check_id}/pass", response_model=QualityCheckResponse)
+def pass_quality_check(
+    check_id: int,
+    db: Session = Depends(get_db),
+    current_user = Depends(require_role(["ADMIN", "QUALITY_USER"])),
+):
+    return ProductionService(db).pass_quality_check(check_id, checked_by=current_user.id)

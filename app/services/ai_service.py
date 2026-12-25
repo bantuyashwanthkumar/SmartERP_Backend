@@ -2,8 +2,17 @@ from fastapi import HTTPException, status
 from app.models.ai_conversation import AIConversation
 from app.models.ai_recommendation import AIRecommendation
 from app.schemas.ai import AIAskRequest, AIActionRequest
-import uuid
-from datetime import datetime
+from app.core.exceptions import BusinessRuleError, UnauthorizedError
+from app.models.audit_log import AuditLog
+from app.models.raw_material import RawMaterial
+from app.schemas.ai import AIRecommendationResponse
+from app.schemas.purchase_requisition import PurchaseRequisitionCreate
+from app.services.inventory_service import InventoryService
+from app.services.procurement_service import ProcurementService
+import json
+from datetime import datetime, timezone
+
+REQUISITION_ROLES = ["ADMIN", "PRODUCTION_PLANNER", "PURCHASE_MANAGER", "BUYER"]
 
 
 class AIService:
@@ -19,18 +28,26 @@ class AIService:
         parameters = None
 
         # Simple intent matching
-        if "short" in question or "shortage" in question:
+        if "short" in question or "run out" in question or "low stock" in question:
             intent = "material_shortage"
-            answer = "Based on current inventory levels, here are the materials with potential shortages:\n"
-            # Query low stock items
-            from app.models.inventory import Inventory
-            low_stock = self.db.query(Inventory).filter(Inventory.quantity_on_hand <= 10).all()
-            for item in low_stock:
-                item_name = item.product.name if item.product else item.raw_material.name if item.raw_material else "Unknown"
-                answer += f"- {item_name}: {item.quantity_on_hand} units available\n"
-            recommendation_type = "create_requisition"
-            action_description = "Create purchase requisitions for short materials"
-            parameters = '{"action": "create_requisition_for_short_materials"}'
+            stock = InventoryService(self.db)
+            items = []
+            answer = ""
+            for material in self.db.query(RawMaterial).filter(RawMaterial.is_active.is_(True)).all():
+                available = stock.get_available_quantity(material.id)
+                if available <= (material.safety_stock or 0):
+                    target = max(material.reorder_point or 0, material.safety_stock or 0)
+                    answer += f"- {material.name}: {available:g} {material.unit_of_measure} available\n"
+                    if target > available:
+                        items.append({"material_id": material.id, "quantity": target - available})
+            if answer:
+                answer = "These raw materials are at or below safety stock:\n" + answer
+            else:
+                answer = "No raw materials are at or below safety stock."
+            if items:
+                recommendation_type = "create_requisition"
+                action_description = f"Create purchase requisitions for {len(items)} short material(s)"
+                parameters = json.dumps({"items": items})
 
         elif "delayed" in question and "purchase" in question:
             intent = "delayed_purchase_orders"
@@ -84,38 +101,83 @@ class AIService:
             "question": conversation.question,
             "answer": conversation.answer,
             "intent": conversation.intent,
-            "recommendation": recommendation,
+            "recommendation": (
+                AIRecommendationResponse.model_validate(recommendation) if recommendation else None
+            ),
         }
 
-    def get_conversations(self, skip: int = 0, limit: int = 100):
-        return self.db.query(AIConversation).offset(skip).limit(limit).all()
+    def get_conversations(self, user_id: int, skip: int = 0, limit: int = 100):
+        return (
+            self.db.query(AIConversation)
+            .filter(AIConversation.user_id == user_id)
+            .order_by(AIConversation.id.desc())
+            .offset(skip)
+            .limit(limit)
+            .all()
+        )
 
-    def get_recommendations(self, skip: int = 0, limit: int = 100):
-        return self.db.query(AIRecommendation).offset(skip).limit(limit).all()
+    def get_recommendations(self, user_id: int, skip: int = 0, limit: int = 100):
+        return (
+            self.db.query(AIRecommendation)
+            .join(AIConversation)
+            .filter(AIConversation.user_id == user_id)
+            .order_by(AIRecommendation.id.desc())
+            .offset(skip)
+            .limit(limit)
+            .all()
+        )
 
-    def approve_recommendation(self, recommendation_id: int, approver, comments: str = None):
-        recommendation = self.db.query(AIRecommendation).filter(AIRecommendation.id == recommendation_id).first()
-        if not recommendation:
+    def _get_pending_recommendation(self, recommendation_id: int, reviewer):
+        recommendation = self.db.get(AIRecommendation, recommendation_id)
+        if not recommendation or recommendation.conversation.user_id != reviewer.id:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Recommendation not found",
             )
-        recommendation.status = "APPROVED"
-        recommendation.approved_by = approver.id
+        if recommendation.status != "PENDING":
+            raise BusinessRuleError("This recommendation has already been reviewed.")
+        return recommendation
+
+    def _review(self, recommendation, reviewer, decision: str):
+        recommendation.status = decision
+        recommendation.approved_by = reviewer.id
+        recommendation.approved_at = datetime.now(timezone.utc)
+        self.db.add(AuditLog(
+            user_id=reviewer.id,
+            action=f"AI_RECOMMENDATION_{decision}",
+            table_name="ai_recommendations",
+            record_id=recommendation.id,
+            new_values=recommendation.action_description,
+        ))
+
+    def approve_recommendation(self, recommendation_id: int, approver, comments: str = None):
+        recommendation = self._get_pending_recommendation(recommendation_id, approver)
+        if approver.role not in REQUISITION_ROLES:
+            raise UnauthorizedError("Your role cannot create purchase requisitions.")
+        items = json.loads(recommendation.parameters or "{}").get("items", [])
+        if not items:
+            raise BusinessRuleError("This recommendation has no executable action.")
+
+        # Marked reviewed first so the first commit below also blocks a repeat approval
+        self._review(recommendation, approver, "APPROVED")
+        procurement = ProcurementService(self.db)
+        for item in items:
+            procurement.create_requisition(
+                PurchaseRequisitionCreate(
+                    material_id=item["material_id"],
+                    quantity=item["quantity"],
+                    reason=f"AI recommendation #{recommendation.id} approved by {approver.full_name}",
+                ),
+                requested_by=approver.id,
+            )
         recommendation.executed = True
         self.db.commit()
         self.db.refresh(recommendation)
         return recommendation
 
     def reject_recommendation(self, recommendation_id: int, approver, comments: str = None):
-        recommendation = self.db.query(AIRecommendation).filter(AIRecommendation.id == recommendation_id).first()
-        if not recommendation:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Recommendation not found",
-            )
-        recommendation.status = "REJECTED"
-        recommendation.approved_by = approver.id
+        recommendation = self._get_pending_recommendation(recommendation_id, approver)
+        self._review(recommendation, approver, "REJECTED")
         self.db.commit()
         self.db.refresh(recommendation)
         return recommendation

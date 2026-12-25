@@ -42,6 +42,7 @@ class InventoryAdjust(BaseModel):
 
 class InventoryTransactionResponse(BaseModel):
     id: int
+    inventory_id: int
     transaction_type: str
     quantity: float
     reference_type: Optional[str] = None

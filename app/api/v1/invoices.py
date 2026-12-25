@@ -29,6 +29,17 @@ def list_invoices(
     return service.get_invoices(skip=skip, limit=limit)
 
 
+# Declared before /{invoice_id} so "payments" is not parsed as an id
+@router.get("/payments", response_model=list[PaymentResponse])
+def list_payments(
+    skip: int = 0,
+    limit: int = 100,
+    db: Session = Depends(get_db),
+    current_user = Depends(get_current_user),
+):
+    return FinanceService(db).get_payments(skip=skip, limit=limit)
+
+
 @router.get("/{invoice_id}", response_model=InvoiceResponse)
 def get_invoice(
     invoice_id: int,

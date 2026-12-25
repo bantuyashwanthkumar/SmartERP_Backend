@@ -1,7 +1,9 @@
 from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Text
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import object_session, relationship
 from sqlalchemy.sql import func
 from app.db.session import Base
+from app.models.production_order import ProductionOrder
+from app.models.user import user_display_name
 
 
 class PurchaseRequisition(Base):
@@ -25,4 +27,19 @@ class PurchaseRequisition(Base):
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
 
     lines = relationship("PurchaseRequisitionLine", back_populates="requisition", cascade="all, delete-orphan")
-    purchase_orders = relationship("PurchaseOrder", back_populates="requisition")
+
+    @property
+    def requested_by_name(self):
+        return user_display_name(self, self.requested_by)
+
+    @property
+    def approved_by_name(self):
+        return user_display_name(self, self.approved_by)
+
+    @property
+    def production_order_number(self):
+        session = object_session(self)
+        if session is None or self.production_order_id is None:
+            return None
+        order = session.get(ProductionOrder, self.production_order_id)
+        return order.order_number if order else None

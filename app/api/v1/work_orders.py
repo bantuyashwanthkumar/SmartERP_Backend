@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.models.work_order import WorkOrder
 from pydantic import BaseModel
+from typing import Optional
 from app.core.dependencies import get_current_user, require_role
 
 router = APIRouter()
@@ -10,10 +11,10 @@ router = APIRouter()
 
 class WorkOrderCreate(BaseModel):
     production_order_id: int
-    work_center: str = None
-    planned_start: str = None
-    planned_end: str = None
-    notes: str = None
+    work_center: Optional[str] = None
+    planned_start: Optional[str] = None
+    planned_end: Optional[str] = None
+    notes: Optional[str] = None
 
 
 class WorkOrderResponse(BaseModel):
@@ -21,7 +22,7 @@ class WorkOrderResponse(BaseModel):
     work_order_number: str
     production_order_id: int
     status: str
-    work_center: str = None
+    work_center: Optional[str] = None
 
     class Config:
         from_attributes = True

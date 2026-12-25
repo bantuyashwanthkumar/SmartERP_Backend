@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Tex
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.db.session import Base
+from app.models.user import user_display_name
 
 
 class GoodsReceipt(Base):
@@ -21,3 +22,7 @@ class GoodsReceipt(Base):
     purchase_order = relationship("PurchaseOrder", back_populates="goods_receipts")
     warehouse = relationship("Warehouse", back_populates="goods_receipts")
     lines = relationship("GoodsReceiptLine", back_populates="receipt", cascade="all, delete-orphan")
+
+    @property
+    def received_by_name(self):
+        return user_display_name(self, self.received_by)

@@ -2,15 +2,15 @@ from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.models.raw_material import RawMaterial
-from app.schemas.product import ProductCreate, ProductResponse, ProductUpdate
+from app.schemas.product import RawMaterialCreate, RawMaterialResponse, RawMaterialUpdate
 from app.core.dependencies import get_current_user, require_role
 
 router = APIRouter()
 
 
-@router.post("/", response_model=ProductResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/", response_model=RawMaterialResponse, status_code=status.HTTP_201_CREATED)
 def create_raw_material(
-    rm_data: ProductCreate,
+    rm_data: RawMaterialCreate,
     db: Session = Depends(get_db),
     current_user = Depends(require_role(["ADMIN", "PURCHASE_MANAGER", "BUYER"])),
 ):
@@ -21,7 +21,7 @@ def create_raw_material(
     return rm
 
 
-@router.get("/", response_model=list[ProductResponse])
+@router.get("/", response_model=list[RawMaterialResponse])
 def list_raw_materials(
     skip: int = 0,
     limit: int = 100,
@@ -31,7 +31,7 @@ def list_raw_materials(
     return db.query(RawMaterial).offset(skip).limit(limit).all()
 
 
-@router.get("/{rm_id}", response_model=ProductResponse)
+@router.get("/{rm_id}", response_model=RawMaterialResponse)
 def get_raw_material(
     rm_id: int,
     db: Session = Depends(get_db),
@@ -43,10 +43,10 @@ def get_raw_material(
     return rm
 
 
-@router.put("/{rm_id}", response_model=ProductResponse)
+@router.put("/{rm_id}", response_model=RawMaterialResponse)
 def update_raw_material(
     rm_id: int,
-    rm_data: ProductUpdate,
+    rm_data: RawMaterialUpdate,
     db: Session = Depends(get_db),
     current_user = Depends(require_role(["ADMIN", "PURCHASE_MANAGER", "BUYER"])),
 ):

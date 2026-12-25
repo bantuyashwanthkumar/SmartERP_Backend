@@ -28,7 +28,7 @@ class FinanceService:
         return invoice
 
     def get_invoices(self, skip: int = 0, limit: int = 100):
-        return self.db.query(Invoice).offset(skip).limit(limit).all()
+        return self.db.query(Invoice).order_by(Invoice.id.desc()).offset(skip).limit(limit).all()
 
     def get_invoice(self, invoice_id: int):
         invoice = self.db.query(Invoice).filter(Invoice.id == invoice_id).first()
@@ -39,8 +39,17 @@ class FinanceService:
             )
         return invoice
 
+    def get_payments(self, skip: int = 0, limit: int = 100):
+        return self.db.query(Payment).order_by(Payment.id.desc()).offset(skip).limit(limit).all()
+
     def add_payment(self, payment_data: PaymentCreate):
         invoice = self.get_invoice(payment_data.invoice_id)
+        balance = invoice.total_amount - invoice.paid_amount
+        if payment_data.amount > balance + 0.005:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Payment exceeds the outstanding balance",
+            )
         payment = Payment(
             invoice_id=payment_data.invoice_id,
             amount=payment_data.amount,

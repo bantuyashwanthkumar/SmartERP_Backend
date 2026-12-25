@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, EmailStr, ConfigDict
 
@@ -20,6 +21,7 @@ class UserResponse(BaseModel):
     email: EmailStr
     role: str
     is_active: bool
+    created_at: Optional[datetime] = None
 
     model_config = ConfigDict(from_attributes=True)
 

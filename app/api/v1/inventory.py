@@ -21,16 +21,6 @@ def list_inventory(
     return service.get_inventory(skip=skip, limit=limit)
 
 
-@router.get("/{inventory_id}", response_model=InventoryResponse)
-def get_inventory_item(
-    inventory_id: int,
-    db: Session = Depends(get_db),
-    current_user = Depends(get_current_user),
-):
-    service = InventoryService(db)
-    return service.get_inventory_item(inventory_id)
-
-
 @router.post("/", response_model=InventoryResponse, status_code=status.HTTP_201_CREATED)
 def create_inventory_item(
     inventory_data: InventoryCreate,
@@ -78,4 +68,15 @@ def get_inventory_transactions(
     db: Session = Depends(get_db),
     current_user = Depends(get_current_user),
 ):
-    return db.query(InventoryTransaction).offset(skip).limit(limit).all()
+    return db.query(InventoryTransaction).order_by(InventoryTransaction.id.desc()).offset(skip).limit(limit).all()
+
+
+# Declared last so it does not capture /low-stock and /transactions
+@router.get("/{inventory_id}", response_model=InventoryResponse)
+def get_inventory_item(
+    inventory_id: int,
+    db: Session = Depends(get_db),
+    current_user = Depends(get_current_user),
+):
+    service = InventoryService(db)
+    return service.get_inventory_item(inventory_id)
