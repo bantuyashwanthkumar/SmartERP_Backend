@@ -22,7 +22,8 @@ class AuthService:
             full_name=user_data.full_name,
             email=user_data.email,
             hashed_password=get_password_hash(user_data.password),
-            role=user_data.role,
+            # Self-registration never grants a chosen role; admins assign roles via /users
+            role="SALES_USER",
         )
 
         self.db.add(user)
