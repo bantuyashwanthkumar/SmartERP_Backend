@@ -211,7 +211,6 @@ Audit log records the action
 - Passlib / bcrypt
 - Uvicorn
 - Pytest
-- Docker
 
 ### Frontend
 
@@ -239,10 +238,7 @@ Audit log records the action
 
 ### DevOps
 
-- Docker
-- Docker Compose
 - GitHub Actions
-- PostgreSQL container
 - Environment variables
 - CI/CD pipeline
 - Render, Railway, AWS, Azure, or any cloud platform
@@ -396,7 +392,6 @@ smarterp/
 │   │   └── test_ai.py
 │   ├── .env.example
 │   ├── requirements.txt
-│   ├── Dockerfile
 │   └── alembic.ini
 │
 ├── frontend/
@@ -462,10 +457,8 @@ smarterp/
 │   ├── .env.example
 │   ├── package.json
 │   ├── tsconfig.json
-│   ├── vite.config.ts
-│   └── Dockerfile
+│   └── vite.config.ts
 │
-├── docker-compose.yml
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
@@ -1281,8 +1274,6 @@ Install the following:
 - Python 3.11+
 - Node.js 18+
 - PostgreSQL 14+
-- Docker
-- Docker Compose
 - Git
 
 ### Clone Repository
@@ -1381,76 +1372,6 @@ Frontend will run at:
 
 ```text
 http://localhost:5173
-```
-
----
-
-## Docker Setup
-
-### Start All Services
-
-```bash
-docker-compose up --build
-```
-
-### Stop Services
-
-```bash
-docker-compose down
-```
-
-### Rebuild Containers
-
-```bash
-docker-compose up --build -d
-```
-
----
-
-## Docker Compose Example
-
-```yaml
-version: "3.9"
-
-services:
-  db:
-    image: postgres:16
-    container_name: smarterp-db
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: smarterp
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-
-  backend:
-    build:
-      context: ./backend
-    container_name: smarterp-backend
-    environment:
-      DATABASE_URL: postgresql://postgres:postgres@db:5432/smarterp
-      SECRET_KEY: change-this-secret
-      CORS_ORIGINS: http://localhost:5173
-    ports:
-      - "8000:8000"
-    depends_on:
-      - db
-
-  frontend:
-    build:
-      context: ./frontend
-    container_name: smarterp-frontend
-    environment:
-      VITE_API_BASE_URL: http://localhost:8000
-    ports:
-      - "5173:5173"
-    depends_on:
-      - backend
-
-volumes:
-  postgres_data:
 ```
 
 ---
@@ -1561,7 +1482,7 @@ By building SmartERP, you demonstrate:
 - Audit logging.
 - AI integration with human-in-the-loop controls.
 - React and TypeScript frontend development.
-- Docker and cloud deployment.
+- Cloud deployment.
 - Testing and documentation.
 
 ---
@@ -1576,8 +1497,7 @@ approval, and reporting workflows. Designed REST APIs for sales orders, purchase
 requisitions, purchase orders, goods receipts, bills of materials, and production 
 orders. Added role-based access control, audit logging, and an AI assistant that 
 recommends ERP actions with mandatory human approval before execution. 
-Containerized the application with Docker and automated build and deployment 
-using GitHub Actions.
+Automated continuous integration using GitHub Actions.
 ```
 
 ---
